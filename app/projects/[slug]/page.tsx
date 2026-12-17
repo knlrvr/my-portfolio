@@ -1,11 +1,24 @@
 import { notFound } from "next/navigation"
+import { MDXRemote } from "next-mdx-remote/rsc"
 
 import PageTop from "@/app/components/page-top"
 import Section from "@/app/components/section"
 import FrameImage from "@/app/components/frame-image"
 import ProjectLinks from "@/app/components/project-links"
 import { Reveal } from "@/app/components/effects/reveal"
+import { BlogLink } from "@/app/components/blog/blog-link"
+import { InlineCode } from "@/app/components/blog/inline-code"
+import { SecondaryText } from "@/app/components/blog/secondary"
 import { projects, getProject } from "@/app/lib/projects"
+
+/** Markdown links and `code` reuse the blog's inline styles. */
+const components = {
+  a: BlogLink,
+  code: InlineCode,
+  BlogLink,
+  InlineCode,
+  SecondaryText,
+}
 
 type Params = Promise<{ slug: string }>
 
@@ -49,10 +62,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
       <Section index="001" label="overview.">
         <Reveal delay={0.16}>
-          <div className="blog flex max-w-md flex-col gap-4 text-[13px] text-neutral-700 dark:text-neutral-300">
-            {project.content.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+          <div className="blog [&_strong]:font-semibold [&_strong]:text-neutral-900 dark:[&_strong]:text-neutral-100 flex max-w-md flex-col gap-4 text-[13px] text-neutral-700 dark:text-neutral-300">
+            <MDXRemote
+              source={project.content.join("\n\n")}
+              components={components}
+              options={{ blockJS: false }}
+            />
           </div>
         </Reveal>
       </Section>
@@ -65,11 +80,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </Section>
       )}
 
-      {gallery.map((image) => (
-        <Reveal key={image.src} delay={0.08}>
-          <FrameImage image={image} />
-        </Reveal>
-      ))}
+      {gallery.length > 0 && (
+        <div className="flex flex-col gap-2">
+          {gallery.map((image) => (
+            <Reveal key={image.src} delay={0.08}>
+              <FrameImage image={image} />
+            </Reveal>
+          ))}
+        </div>
+      )}
     </main>
   )
 }
