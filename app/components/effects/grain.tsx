@@ -46,8 +46,11 @@ export const Grain = () => {
     return () => clearInterval(interval);
   }, []);
 
+  // Deliberately larger than the viewport. Safari tints its toolbars from fixed
+  // elements, and for viewport-sized ones it keeps the first color it saw until
+  // reload, so the toolbars ignore theme changes. Oversized ones are skipped.
   return (
-    <div className="pointer-events-none fixed inset-0 h-full w-full overflow-hidden z-[9999]">
+    <div className="pointer-events-none fixed -inset-[10%] overflow-hidden z-[9999]">
       <div
         ref={grainRef}
         className="absolute inset-[-200%] h-[400%] w-[400%] bg-[url('/framernoise.png')] bg-size-[256px] bg-top-left opacity-3 dark:opacity-3"

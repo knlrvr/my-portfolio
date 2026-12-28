@@ -38,7 +38,6 @@
 }
 
 .dark {
-  background-color: #020202;
   --page: #020202;
   --frame: #070707;
   --rule: #161616;
@@ -58,6 +57,8 @@
 }
 
 html {
+  /* Set in both themes: Safari tints its toolbars from the page background. */
+  background-color: var(--page);
   scroll-behavior: smooth !important;
 }
 

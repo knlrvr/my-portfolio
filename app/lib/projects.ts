@@ -19,6 +19,21 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'niddy',
+    title: 'niddy',
+    description: 'Evidence-based test selection and failure analysis for Playwright',
+    images: [
+      { src: '/niddy-matte.png', width: 8192, height: 4607, alt: 'the niddy logo' },
+    ],
+    href: 'https://matte-five.vercel.app/',
+    repo: 'https://github.com/knlrvr/matte',
+    content: [
+      'niddy watches what each test actually touches in the app and keeps a map of it. When someone opens a pull request, it uses that map to run the tests that matter and skip the rest.',
+      'Skipping tests is only worth it if you can trust what got skipped, so niddy checks itself. Every so often it runs the whole suite anyway, and if it ever skipped a test that would have failed, it writes that down where everyone can see it.',
+      'It also deals with flaky tests, the ones that pass, then fail, then pass again with no code change. niddy reruns a flaky test until it has a good pile of passes and failures, compares the two, and points to what was different when it failed: a slow server response, a click before the page finished loading, data left behind by another test. Usually that\'s the hard part of fixing one.',
+    ],
+  },
+  {
     slug: 'matte',
     title: 'Matte',
     description: 'A (free) screenshot & image beautifier',
@@ -39,3 +54,10 @@ export const projects: Project[] = [
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug)
 }
+
+
+// niddy watches what each test actually touches in the app and keeps a map of it. When someone opens a pull request, it uses that map to run the tests that matter and skip the rest.
+
+// Skipping tests is only worth it if you can trust what got skipped, so niddy checks itself. Every so often it runs the whole suite anyway, and if it ever skipped a test that would have failed, it writes that down where everyone can see it.
+
+// It also deals with flaky tests, the ones that pass, then fail, then pass again with no code change. niddy reruns a flaky test until it has a good pile of passes and failures, compares the two, and points to what was different when it failed: a slow server response, a click before the page finished loading, data left behind by another test. Usually that's the hard part of fixing one.

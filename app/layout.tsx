@@ -10,6 +10,7 @@ import Footer from "./components/footer";
 import { Grain } from "./components/effects/grain";
 import { ConsoleAsciiArt } from "./components/console-ascii";
 import { ThemeProvider } from "./components/theme/theme-provider";
+import { ThemeColor } from "./components/theme/theme-color";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,6 +46,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <ThemeColor />
             <Grain />
             <ConsoleAsciiArt />
 
