@@ -21,7 +21,7 @@ export const projects: Project[] = [
   {
     slug: 'niddy',
     title: 'niddy',
-    description: 'Evidence-based test selection and failure analysis for Playwright',
+    description: 'Skipping tests without shipping bugs; evidence-based test selection and failure analysis for Playwright',
     images: [
       { src: '/niddy-matte.png', width: 8192, height: 4607, alt: 'the niddy logo' },
     ],
