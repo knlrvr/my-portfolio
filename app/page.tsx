@@ -1,3 +1,4 @@
+import HomeLoader from "./components/home-loader";
 import Hero from "./components/hero";
 import Frames from "./components/frames";
 import Work from "./components/work";
@@ -8,6 +9,7 @@ import Contact from "./components/contact";
 export default function Home() {
   return (
     <main>
+      <HomeLoader />
       <Hero />
       <Frames />
       <Work />
